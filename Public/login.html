@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // Redirect if already logged in
+        fetch("/check-auth")
+            .then(res => res.json())
+            .then(data => {
+                if (data.authenticated) {
+                    window.location.href = "dashboard.html";
+                }
+            })
+            .catch(err => console.error("Error checking auth:", err));
+    </script>
+</head>
+<body class="login-page">
+
+<div class="container">
+
+<h2 class="log">Login</h2>
+
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+
+<button class="login-btn" onclick="login()">Login</button>
+
+<p id="message"></p>
+
+</div>
+
+
+<script src="login.js"></script>
+</body>
+</html>
